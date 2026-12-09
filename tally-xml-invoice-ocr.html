@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to Tally XML Converter Offline — Free Invoice OCR for Tally Prime | LedgerLens</title>
+  <meta name="description" content="Convert PDF vendor bills, GST invoices, and scans into Tally Prime purchase voucher XML completely offline on Windows with LedgerLens (Beta Free). No cloud uploads or subscriptions." />
+  <meta name="keywords" content="PDF to Tally XML offline, invoice OCR for Tally Prime, Tally ERP 9 purchase voucher XML generator, GST invoice OCR to Tally" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://raj20023.github.io/offline-ocr/tally-xml-invoice-ocr.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://raj20023.github.io/offline-ocr/tally-xml-invoice-ocr.html" />
+  <meta property="og:title" content="PDF to Tally XML Converter Offline — Invoice OCR for Tally Prime" />
+  <meta property="og:description" content="Extract GST invoices locally on Windows and export ready-to-import Tally Prime XML vouchers with zero cloud uploads." />
+  <meta property="og:image" content="https://raj20023.github.io/offline-ocr/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Convert PDF Invoices to Tally Prime XML Offline",
+    "description": "Use LedgerLens on Windows to scan PDF invoices locally, verify GST amounts, and export Tally Prime XML purchase vouchers without uploading client files.",
+    "step": [
+      { "@type": "HowToStep", "name": "Import vendor PDFs or scans", "text": "Drop PDF, PNG, or JPG purchase invoices into LedgerLens." },
+      { "@type": "HowToStep", "name": "Verify vendor, GSTIN, and tax math", "text": "Inspect extracted fields against bounding boxes and confirm CGST/SGST/IGST totals." },
+      { "@type": "HowToStep", "name": "Export Tally Prime (.xml)", "text": "Click Export -> Tally Prime XML (.xml) and import directly inside Tally Prime." }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="bauhaus-mark" aria-hidden="true"><span class="mark-sq"></span><span class="mark-ci"></span><span class="mark-tr"></span></span>
+        <span>LedgerLens</span>
+        <span class="brand-tag">Beta Free</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="tally-xml-invoice-ocr.html">Tally XML</a>
+        <a href="quickbooks-iif-ocr.html">QuickBooks</a>
+        <a href="gst-invoice-scanner.html">GST OCR</a>
+        <a href="releases.html">Releases</a>
+        <a href="#" data-download="exe" class="nav-btn" download>Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section section-white">
+    <div class="wrap" style="max-width:960px;">
+      <div class="eyebrow">TALLY PRIME WORKFLOW &middot; 100% OFFLINE</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-0.03em;margin-bottom:16px;">
+        Convert PDF Invoices to Tally Prime XML Offline
+      </h1>
+      <p class="lead" style="max-width:740px;">
+        Tally Prime runs locally on your Windows PC &mdash; your invoice OCR should stay local too.
+        LedgerLens extracts supplier invoices, checks GSTIN numbers and line-item totals offline,
+        and generates clean Tally Prime XML vouchers ready for import.
+      </p>
+
+      <div class="cta-row" style="margin-bottom:28px;">
+        <a href="#" data-download="exe" class="btn-download" download>Download Windows Installer (.exe)</a>
+        <a href="index.html#formats" class="btn-secondary">See All 8 Exports &rarr;</a>
+      </div>
+
+      <div class="bauhaus-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:36px;">
+        <div class="b-cell">
+          <div class="b-marker"><span class="geo-sq"></span> 01 &middot; ZERO CLOUD</div>
+          <h3>Client Data Stays Private</h3>
+          <p>Vendor GSTINs, bank details, and purchase bills are processed on your hard drive &mdash; ideal for Chartered Accountants handling multiple clients.</p>
+        </div>
+        <div class="b-cell">
+          <div class="b-marker"><span class="geo-ci"></span> 02 &middot; TAX VALIDATED</div>
+          <h3>GSTIN &amp; Math Checks</h3>
+          <p>Automatically verifies 15-character Indian GSTIN structure and checks subtotal + tax &minus; discount = grand total before export.</p>
+        </div>
+        <div class="b-cell">
+          <div class="b-marker"><span class="geo-ye"></span> 03 &middot; TALLY READY</div>
+          <h3>One-Click Tally XML</h3>
+          <p>Approve bills in batches and export a structured Tally Prime <code>.xml</code> voucher file with party names, invoice dates, and amounts.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>3 Steps to Import Invoices into Tally Prime</h3>
+        <ol style="padding-left:20px;color:var(--ink-soft);font-size:.94rem;line-height:1.8;">
+          <li><strong>Import PDFs or scans:</strong> Drag and drop supplier invoices into LedgerLens (native PDFs, PNG, JPG, WEBP, AVIF, TIFF).</li>
+          <li><strong>Review &amp; verify fields:</strong> Check highlighted bounding boxes in the Review tab and confirm supplier name, GSTIN, invoice date, and tax totals (<em>important in Beta</em>).</li>
+          <li><strong>Export Tally Prime (.xml):</strong> Click <strong>Export &rarr; Tally Prime XML (.xml)</strong> and import the file directly via Tally Prime's Import menu.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>LedgerLens (Beta Free)</strong> &mdash; Offline Accounting &amp; Document OCR for Windows</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="quickbooks-iif-ocr.html">QuickBooks IIF</a>
+        <a href="gst-invoice-scanner.html">GST OCR</a>
+        <a href="releases.html">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

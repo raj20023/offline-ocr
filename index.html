@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="bLn4gaE1Ri0yO4qY9SOJb3xouqvtWwxmroDVL_P766o" />
+  <meta name="google-site-verification" content="Oj1jGoO9ElS9H6wtDBKWh_Pm6P0nQ0zwyFqc6YhF3gs" />
+  <title>LedgerLens — Free Offline Invoice OCR &amp; Bookkeeping Software for Windows</title>
+  <meta name="description" content="Download LedgerLens Beta free for Windows. Extract PDF invoices, receipts, and bank statements 100% offline with RapidOCR, verify bounding boxes, and export to Tally XML, QuickBooks IIF, Xero CSV, or Excel." />
+  <meta name="keywords" content="offline invoice OCR, PDF to Tally XML, QuickBooks IIF invoice OCR, GST invoice scanner offline, free bookkeeping OCR Windows, local invoice data extraction, RapidOCR accounting" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Raj Prajapati" />
+  <link rel="canonical" href="https://raj20023.github.io/offline-ocr/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LedgerLens" />
+  <meta property="og:url" content="https://raj20023.github.io/offline-ocr/" />
+  <meta property="og:title" content="LedgerLens — Free 100% Offline Invoice OCR for Windows" />
+  <meta property="og:description" content="Extract invoices, receipts &amp; bank statements locally on Windows. Verify totals side-by-side and export to Tally XML, QuickBooks IIF, Xero &amp; Excel with zero cloud uploads." />
+  <meta property="og:image" content="https://raj20023.github.io/offline-ocr/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LedgerLens — Free 100% Offline Invoice OCR for Windows" />
+  <meta name="twitter:description" content="Extract PDF bills locally with RapidOCR and export to Tally XML, QuickBooks IIF, Xero CSV &amp; Excel. Zero cloud dependencies." />
+  <meta name="twitter:image" content="https://raj20023.github.io/offline-ocr/og-preview.png" />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "LedgerLens",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "BusinessApplication",
+        "softwareVersion": "2.0.0-beta.2",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free, 100% offline Windows desktop application for invoice OCR, line-item verification, cited ledger Q&A, bank reconciliation, and accounting exports to Tally XML, QuickBooks IIF, Xero CSV, OFX, and Excel.",
+        "url": "https://raj20023.github.io/offline-ocr/",
+        "downloadUrl": "https://github.com/raj20023/offline-ocr/releases/latest/download/LedgerLens-Setup.exe",
+        "screenshot": "https://raj20023.github.io/offline-ocr/media/review-verify.png",
+        "featureList": [
+          "100% offline RapidOCR ONNX + pdfplumber extraction",
+          "Clickable bounding-box verification UI",
+          "Tally Prime XML, QuickBooks IIF, Xero CSV, OFX, Excel, Accountant ZIP export",
+          "AES-256-GCM encrypted SQLite vaults",
+          "Bank statement auto-reconciliation and cited Q&A"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is LedgerLens free and 100% offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LedgerLens Beta is completely free and runs OCR, validation, Q&A, and exports locally on your Windows computer with no cloud API keys or subscriptions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Python or .NET installed first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. LedgerLens-Setup.exe packages the self-contained .NET Windows desktop app and the offline OCR sidecar together."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why verify extracted fields in this Beta version?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automated OCR can occasionally misread blurry scans, skewed tables, or unusual date formats. Always verify extracted totals, taxes, and invoice numbers before exporting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the Windows .exe stored and updated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This landing site runs free on GitHub Pages while the compiled LedgerLens-Setup.exe installer is hosted on GitHub Releases with live download counts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Bauhaus Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="bauhaus-mark" aria-hidden="true">
+          <span class="mark-sq"></span>
+          <span class="mark-ci"></span>
+          <span class="mark-tr"></span>
+        </span>
+        <span>LedgerLens</span>
+        <span class="brand-tag">Beta Free</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#formats">Exports</a>
+        <a href="tally-xml-invoice-ocr.html">Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="releases.html">Releases</a>
+        <a href="#download" class="nav-btn">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Asymmetric Bauhaus Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow">WINDOWS 10 / 11 &middot; 100% OFFLINE &middot; FREE BETA</div>
+        <h1>Read invoices.<br />Keep every byte <span class="hero-accent">local.</span></h1>
+        <p class="lead">
+          A free Windows desktop app built for bookkeepers and small businesses. Extract invoices,
+          receipts, and bank statements locally using RapidOCR, verify fields with bounding boxes,
+          and export directly to Tally, QuickBooks, Xero, Excel, or Accountant ZIP bundles.
+        </p>
+
+        <div class="cta-row">
+          <a href="#" data-download="exe" class="btn-download" download>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download (.exe)
+          </a>
+          <a href="releases.html" class="btn-secondary">Release Notes &rarr;</a>
+        </div>
+
+        <div class="meta-line">
+          <span id="release-version">v2.0.0-beta.2</span> &middot;
+          <span id="release-size">153.6 MB Installer</span> &middot;
+          Self-contained (No Python or .NET required)
+        </div>
+
+        <!-- Ruled 4-Stat Strip -->
+        <div class="stats-strip" aria-label="Key metrics">
+          <div class="stat-item">
+            <span class="stat-num">8</span>
+            <span class="stat-label">Exports</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">&lt;1s</span>
+            <span class="stat-label">Local Boot</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Data Sent</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num is-accent" id="stat-downloads">0</span>
+            <span class="stat-label">Downloads</span>
+          </div>
+        </div>
+
+        <div class="beta-note">
+          <strong>Beta (Free Version):</strong> OCR &amp; AI-generated fields can make mistakes &mdash; please verify extracted invoice numbers, dates, tax amounts, and totals before exporting. On Windows SmartScreen, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.
+        </div>
+      </div>
+
+      <!-- Geometric Preview Column with Real App Demo -->
+      <div class="hero-right">
+        <div class="showcase">
+          <div class="showcase-head">
+            <span class="showcase-shapes">
+              <span class="sh-r"></span><span class="sh-b"></span><span class="sh-y"></span>
+              <span>LedgerLens.exe</span>
+            </span>
+            <div class="showcase-tabs">
+              <button class="tab-btn active" data-pane="pane-video">Live Demo</button>
+              <button class="tab-btn" data-pane="pane-review">Verify Boxes</button>
+              <button class="tab-btn" data-pane="pane-bills">Bills Queue</button>
+            </div>
+          </div>
+
+          <div class="showcase-body">
+            <div class="pane active" id="pane-video">
+              <video
+                class="showcase-media"
+                src="media/demo-review.mp4"
+                poster="media/review-verify.png"
+                controls
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+
+            <div class="pane" id="pane-review">
+              <img
+                class="showcase-media"
+                src="media/review-verify.png"
+                alt="LedgerLens Windows app showing invoice bounding boxes and extracted totals"
+              />
+            </div>
+
+            <div class="pane" id="pane-bills">
+              <img
+                class="showcase-media"
+                src="media/bills-documents.png"
+                alt="LedgerLens Bills and Documents queue across USD, EUR, JPY, and INR invoices"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Bauhaus 3x2 Structural Grid -->
+  <section id="features" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Capabilities</div>
+          <h2>Form follows function.<br />Every tool in one local app.</h2>
+        </div>
+        <p class="section-sub">
+          Native Windows WPF + WebView2 interface powered by deterministic accounting rules, RapidOCR ONNX, and encrypted SQLite.
+        </p>
+      </div>
+
+      <div class="bauhaus-grid">
+        <article class="b-cell">
+          <div class="b-marker"><span class="geo-sq"></span> 01 &middot; EXTRACTION</div>
+          <h3>RapidOCR + Local AI Fallback</h3>
+          <p>Reads clean digital PDFs natively via pdfplumber and applies OpenCV deskewing + RapidOCR ONNX on scans, receipts, and photos &mdash; with optional local GGUF LLM support.</p>
+        </article>
+
+        <article class="b-cell">
+          <div class="b-marker"><span class="geo-ci"></span> 02 &middot; VERIFICATION</div>
+          <h3>Clickable Bounding-Box Review</h3>
+          <p>Inspect invoices side-by-side with tight word and field bounding boxes. Click any OCR word on the scan to fill a field, edit line items, and approve with Ctrl+Enter.</p>
+        </article>
+
+        <article class="b-cell">
+          <div class="b-marker"><span class="geo-ye"></span> 03 &middot; EXPORTS</div>
+          <h3>8 Accounting &amp; ERP Formats</h3>
+          <p>Export selected bills or your entire verified ledger to Tally Prime XML, QuickBooks IIF, Xero CSV, OFX bank files, Excel, CSV, JSON, and Accountant ZIP bundles.</p>
+        </article>
+
+        <article class="b-cell">
+          <div class="b-marker"><span class="geo-ci"></span> 04 &middot; SEARCH &amp; Q&amp;A</div>
+          <h3>Cited Ask Ledger (Q&amp;A)</h3>
+          <p>Run local SQL aggregations ("Top vendors by spend", "Total GST paid") and clause queries grounded with clickable page-level bounding-box citations.</p>
+        </article>
+
+        <article class="b-cell">
+          <div class="b-marker"><span class="geo-ye"></span> 05 &middot; RECONCILIATION</div>
+          <h3>Bank Statement Matching</h3>
+          <p>Import bank statements and automatically match transaction rows against approved payables while flagging duplicate invoices, tax checksum errors, and outliers.</p>
+        </article>
+
+        <article class="b-cell">
+          <div class="b-marker"><span class="geo-sq"></span> 06 &middot; SECURITY</div>
+          <h3>AES-256-GCM Encrypted Vaults</h3>
+          <p>Separate company or fiscal-year vaults encrypted locally with AES-256-GCM, outbound socket blocking at runtime, and an immutable compliance audit trail.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Live Video Walkthrough & Real Screenshots -->
+  <section id="demo" class="section section-white">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / See It In Action</div>
+          <h2>Real Windows app recordings &amp; screens</h2>
+        </div>
+        <p class="section-sub">
+          Unedited recordings of LedgerLens Beta running locally on Windows 11 with zero cloud connections.
+        </p>
+      </div>
+
+      <div class="video-frame">
+        <div class="video-bar">
+          <span id="video-caption">FULL WORKFLOW WALKTHROUGH (37s &middot; 1920&times;1020)</span>
+          <div class="clip-tabs">
+            <button
+              class="clip-btn active"
+              data-video="media/demo-walkthrough.mp4"
+              data-poster="media/bills-documents.png"
+              data-caption="FULL WORKFLOW WALKTHROUGH (37s &middot; 1920&times;1020)"
+            >
+              Full Walkthrough (37s)
+            </button>
+            <button
+              class="clip-btn"
+              data-video="media/demo-review.mp4"
+              data-poster="media/review-verify.png"
+              data-caption="BOUNDING-BOX VERIFICATION CLIP (16s &middot; 1920&times;1020)"
+            >
+              Quick Review Clip (16s)
+            </button>
+          </div>
+        </div>
+        <video
+          id="main-demo-video"
+          class="video-player"
+          src="media/demo-walkthrough.mp4"
+          poster="media/bills-documents.png"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+
+      <div class="gallery-grid">
+        <button
+          type="button"
+          class="gallery-card"
+          data-lightbox="media/bills-documents.png"
+          data-title="Bills &amp; Documents Queue — Multi-Currency Invoice Ledger"
+        >
+          <img
+            src="media/bills-documents.png"
+            alt="LedgerLens Bills and Documents dashboard showing approved multi-currency invoices"
+            loading="lazy"
+          />
+          <div class="gallery-cap">
+            <div>
+              <strong>Bills &amp; Documents Queue</strong>
+              <span>Drag &amp; drop PDFs/images, filter by status, and export in 8 formats.</span>
+            </div>
+            <span class="gallery-zoom">Zoom</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-card"
+          data-lightbox="media/review-verify.png"
+          data-title="Review &amp; Verify — Clickable Bounding Boxes &amp; Field Confidence"
+        >
+          <img
+            src="media/review-verify.png"
+            alt="LedgerLens side-by-side invoice verification with tight word and field bounding boxes"
+            loading="lazy"
+          />
+          <div class="gallery-cap">
+            <div>
+              <strong>Side-by-Side Verification</strong>
+              <span>Tight OCR bounding boxes mapped cleanly to vendor, tax, and grand total fields.</span>
+            </div>
+            <span class="gallery-zoom">Zoom</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-card"
+          data-lightbox="media/reports-reconcile.png"
+          data-title="Reports &amp; Reconciliation — Spend Breakdown &amp; Bank Matching"
+        >
+          <img
+            src="media/reports-reconcile.png"
+            alt="LedgerLens Reports and Reconciliation showing multi-currency spend totals and vendor breakdown"
+            loading="lazy"
+          />
+          <div class="gallery-cap">
+            <div>
+              <strong>Reports &amp; Reconciliation</strong>
+              <span>Currency spend summaries, tax totals, top vendors, and bank statement matching.</span>
+            </div>
+            <span class="gallery-zoom">Zoom</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-card"
+          data-lightbox="media/settings-audit.png"
+          data-title="Settings &amp; Audit — AES-256-GCM Vault Security &amp; Compliance Trail"
+        >
+          <img
+            src="media/settings-audit.png"
+            alt="LedgerLens Settings and Compliance Audit Trail with local vault encryption"
+            loading="lazy"
+          />
+          <div class="gallery-cap">
+            <div>
+              <strong>Vault Security &amp; Audit Log</strong>
+              <span>AES-256-GCM encrypted company vaults, local GGUF picker, and immutable audit log.</span>
+            </div>
+            <span class="gallery-zoom">Zoom</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 5-Step Workflow -->
+  <section id="workflow" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / Workflow</div>
+          <h2>Five deterministic steps locally</h2>
+        </div>
+        <p class="section-sub">From unorganized PDFs and receipts to clean verified ledger files with zero internet reliance.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-banner red">STEP 01</div>
+          <div class="step-content">
+            <h3>Import Files</h3>
+            <p>Drop PDFs, PNGs, receipts, or bank statements into Bills &amp; Documents.</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-banner blue">STEP 02</div>
+          <div class="step-content">
+            <h3>Deskew &amp; OCR</h3>
+            <p>OpenCV flattens shadows and RapidOCR maps word coordinates locally.</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-banner yellow">STEP 03</div>
+          <div class="step-content">
+            <h3>Check Math &amp; Tax</h3>
+            <p>Validates totals, GSTIN / Japan T-numbers, dates, and duplicates.</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-banner">STEP 04</div>
+          <div class="step-content">
+            <h3>Verify &amp; Edit</h3>
+            <p>Confirm boxes side-by-side, fix line items, and approve in one click.</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-banner blue">STEP 05</div>
+          <div class="step-content">
+            <h3>Export Ledger</h3>
+            <p>Generate Tally XML, QuickBooks IIF, Xero CSV, Excel, or ZIP bundles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Supported Inputs, Exports & Workflow Guides -->
+  <section id="formats" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 / Compatibility &amp; Guides</div>
+          <h2>Inputs, exports &amp; workflow guides</h2>
+        </div>
+        <p class="section-sub">Built for multi-currency invoices (USD, EUR, INR GST, JPY) and standard desktop accounting workflows.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-card">
+          <h3>Supported Document Inputs</h3>
+          <p>Digital PDFs, scanned bills, mobile receipt photos, and bank statements.</p>
+          <div class="tag-list">
+            <span class="tag-chip">Native PDF</span>
+            <span class="tag-chip">Scanned PDF</span>
+            <span class="tag-chip">PNG</span>
+            <span class="tag-chip">JPG / JPEG</span>
+            <span class="tag-chip">WEBP</span>
+            <span class="tag-chip">AVIF</span>
+            <span class="tag-chip">TIFF</span>
+            <span class="tag-chip">BMP</span>
+          </div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:.86rem;">
+            <strong>Workflow Guides:</strong>
+            <a href="gst-invoice-scanner.html" style="text-decoration:underline;margin-left:8px;">Offline GST Invoice Scanner</a>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>One-Click Ledger Exports</h3>
+          <p>Formatted directly for accountants, tax audits, and desktop ERP import.</p>
+          <div class="tag-list">
+            <span class="tag-chip">Tally Prime (.xml)</span>
+            <span class="tag-chip">QuickBooks (.iif)</span>
+            <span class="tag-chip">Xero Bills (.csv)</span>
+            <span class="tag-chip">Bank Statement (.ofx)</span>
+            <span class="tag-chip">Excel Multi-Sheet (.xlsx)</span>
+            <span class="tag-chip">CSV Ledger (.csv)</span>
+            <span class="tag-chip">Provenance JSON (.json)</span>
+            <span class="tag-chip">Accountant Bundle (.zip)</span>
+          </div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:.86rem;">
+            <strong>Import Guides:</strong>
+            <a href="tally-xml-invoice-ocr.html" style="text-decoration:underline;margin-left:8px;">PDF to Tally XML</a> &middot;
+            <a href="quickbooks-iif-ocr.html" style="text-decoration:underline;margin-left:6px;">QuickBooks IIF OCR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Cloud SaaS Comparison -->
+  <section id="comparison" class="section section-white">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 / Privacy Comparison</div>
+          <h2>Offline desktop vs. Cloud SaaS</h2>
+        </div>
+        <p class="section-sub">Keep vendor bank accounts, tax IDs, and supplier prices off third-party servers.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>LedgerLens Desktop (Beta)</th>
+              <th>Typical Cloud Invoice SaaS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Price</strong></td>
+              <td>Free (Zero per-page or monthly fees)</td>
+              <td>$30&ndash;$150 / month + page caps</td>
+            </tr>
+            <tr>
+              <td><strong>Where Invoices Go</strong></td>
+              <td>100% local SQLite &amp; encrypted files on your PC</td>
+              <td>Uploaded to external cloud servers</td>
+            </tr>
+            <tr>
+              <td><strong>Internet Dependency</strong></td>
+              <td>Works completely offline (outbound sockets blocked)</td>
+              <td>Requires active internet &amp; API account</td>
+            </tr>
+            <tr>
+              <td><strong>Encryption Control</strong></td>
+              <td>AES-256-GCM local vault keys you own</td>
+              <td>Managed by vendor cloud keys</td>
+            </tr>
+            <tr>
+              <td><strong>Auditability</strong></td>
+              <td>Beta verification prompt + visual box audit trail</td>
+              <td>Black-box API responses</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: System Specs & Download -->
+  <section id="download" class="section section-alt">
+    <div class="wrap bottom-grid">
+      <div>
+        <div class="section-kicker">05 / Specifications</div>
+        <h2 class="spec-title">Technical overview &amp; requirements</h2>
+        <p class="spec-desc">Everything needed for OCR, vector search, and accounting export ships inside one installer.</p>
+        <ul class="spec-list">
+          <li><span>Operating System</span><span>Windows 10 / 11 (64-bit)</span></li>
+          <li><span>Memory (RAM)</span><span>4 GB minimum (8 GB recommended)</span></li>
+          <li><span>Desktop Shell</span><span>.NET 10 WPF + WebView2 (Self-contained)</span></li>
+          <li><span>OCR &amp; Storage</span><span>RapidOCR ONNX + SQLite FTS5 / vec</span></li>
+          <li><span>Latest Release</span><span id="release-date">GitHub Release</span></li>
+        </ul>
+      </div>
+
+      <div class="download-panel">
+        <div class="section-kicker">Free Beta Installer</div>
+        <h2>Install LedgerLens for Windows</h2>
+        <p>Download the self-contained Windows setup executable directly from GitHub Releases.</p>
+        <a href="#" data-download="exe" class="btn-download" download>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download LedgerLens-Setup.exe
+        </a>
+
+        <div class="install-steps">
+          <strong>First-Time Windows SmartScreen Instructions</strong>
+          <ol>
+            <li>Run <strong>LedgerLens-Setup.exe</strong> after downloading.</li>
+            <li>If Windows displays <em>"Windows protected your PC"</em>, click <strong>More info</strong>.</li>
+            <li>Click <strong>Run anyway</strong> to launch the installer.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ -->
+  <section id="faq" class="section section-white">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">06 / FAQ</div>
+          <h2>Frequently asked questions</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">Is LedgerLens free and 100% offline? <span>+</span></button>
+          <div class="faq-a">
+            Yes. LedgerLens Beta is completely free and runs OCR, validation, Q&amp;A, and exports locally on your Windows computer with no cloud API keys or subscriptions.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Do I need Python or .NET installed first? <span>+</span></button>
+          <div class="faq-a">
+            No. <code>LedgerLens-Setup.exe</code> packages the self-contained .NET Windows desktop app and the offline OCR sidecar together.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Why verify extracted fields in this Beta version? <span>+</span></button>
+          <div class="faq-a">
+            Automated OCR can occasionally misread blurry scans, skewed tables, or unusual date formats. Always verify extracted totals, taxes, and invoice numbers before exporting.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">How is the Windows .exe stored and updated? <span>+</span></button>
+          <div class="faq-a">
+            This landing site runs free on GitHub Pages while the compiled <code>LedgerLens-Setup.exe</code> installer is hosted on GitHub Releases with live download counts.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bauhaus Screenshot Lightbox Modal -->
+  <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Screenshot Preview</span>
+        <button type="button" class="lightbox-close" id="lightbox-close">CLOSE [ESC]</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- Bauhaus Black Footer -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>LedgerLens (Beta Free)</strong> &mdash; Offline Accounting &amp; Document OCR for Windows</div>
+      <div class="footer-links">
+        <a href="tally-xml-invoice-ocr.html">Tally XML</a>
+        <a href="quickbooks-iif-ocr.html">QuickBooks IIF</a>
+        <a href="gst-invoice-scanner.html">GST OCR</a>
+        <a href="releases.html">Releases</a>
+        <a href="#" data-repo-link="repo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#" data-repo-link="issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

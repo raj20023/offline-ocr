@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline GST Invoice Scanner for Windows — Extract GSTIN, CGST &amp; SGST | LedgerLens</title>
+  <meta name="description" content="Free offline GST invoice scanner for Windows. Extract vendor GSTIN, CGST, SGST, IGST, line items, and totals locally with AES-256 encrypted vaults and Accountant ZIP export." />
+  <meta name="keywords" content="offline GST invoice scanner, extract CGST SGST IGST from PDF, GSTIN checksum invoice OCR Windows, air-gapped bookkeeping OCR" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://raj20023.github.io/offline-ocr/gst-invoice-scanner.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://raj20023.github.io/offline-ocr/gst-invoice-scanner.html" />
+  <meta property="og:title" content="Offline GST Invoice Scanner &amp; Bookkeeping Tool for Windows" />
+  <meta property="og:description" content="Validate GSTIN, extract CGST/SGST/IGST, detect duplicate invoices, and lock company ledgers in AES-256-GCM encrypted vaults offline." />
+  <meta property="og:image" content="https://raj20023.github.io/offline-ocr/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="bauhaus-mark" aria-hidden="true"><span class="mark-sq"></span><span class="mark-ci"></span><span class="mark-tr"></span></span>
+        <span>LedgerLens</span>
+        <span class="brand-tag">Beta Free</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="tally-xml-invoice-ocr.html">Tally XML</a>
+        <a href="quickbooks-iif-ocr.html">QuickBooks</a>
+        <a href="gst-invoice-scanner.html">GST OCR</a>
+        <a href="releases.html">Releases</a>
+        <a href="#" data-download="exe" class="nav-btn" download>Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section section-white">
+    <div class="wrap" style="max-width:960px;">
+      <div class="eyebrow">GST &amp; MULTI-CURRENCY VALIDATION &middot; AIR-GAPPED</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-0.03em;margin-bottom:16px;">
+        Offline GST &amp; Tax Invoice Scanner for Windows
+      </h1>
+      <p class="lead" style="max-width:740px;">
+        Extract supplier tax IDs, tax breakdowns, and line items from scanned GST bills, EUR VAT invoices,
+        and Japanese Qualified Invoices without sending sensitive client documents to third-party APIs.
+      </p>
+
+      <div class="cta-row" style="margin-bottom:28px;">
+        <a href="#" data-download="exe" class="btn-download" download>Download Windows Installer (.exe)</a>
+        <a href="index.html#features" class="btn-secondary">Explore Features &rarr;</a>
+      </div>
+
+      <div class="bauhaus-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="b-cell">
+          <div class="b-marker"><span class="geo-sq"></span> TAX CHECKSUMS</div>
+          <h3>GSTIN &amp; JP T-Number</h3>
+          <p>Validates 15-character Indian GSTIN mod-36 check digits and 13-digit Japanese Qualified Invoice registration numbers locally.</p>
+        </div>
+        <div class="b-cell">
+          <div class="b-marker"><span class="geo-ci"></span> ANOMALY GUARD</div>
+          <h3>Duplicates &amp; Outliers</h3>
+          <p>Flags exact SHA-256 duplicates, repeated vendor invoice numbers, sudden vendor bank changes, and unusual invoice totals.</p>
+        </div>
+        <div class="b-cell">
+          <div class="b-marker"><span class="geo-ye"></span> AUDIT READY</div>
+          <h3>AES-256 Encrypted Vaults</h3>
+          <p>Lock each client or fiscal-year vault with AES-256-GCM encryption and export an Accountant ZIP bundle containing bills, ledger sheets, and audit log.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>LedgerLens (Beta Free)</strong> &mdash; Offline Accounting &amp; Document OCR for Windows</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="tally-xml-invoice-ocr.html">Tally XML</a>
+        <a href="quickbooks-iif-ocr.html">QuickBooks IIF</a>
+        <a href="releases.html">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raj20023.github.io/offline-ocr/sitemap.xml
